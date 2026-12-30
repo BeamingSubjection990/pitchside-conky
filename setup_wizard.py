@@ -1,3 +1,4 @@
+import sys
 #!/usr/bin/env python3
 import json
 import shutil
@@ -412,6 +413,24 @@ class SetupWizard(Gtk.ApplicationWindow):
                 msgs.append("Installed Cinnamon Desklet! Press Alt+F2 → r → Enter to reload Cinnamon.")
             else:
                 msgs.append("Desklet source folder not found.")
+
+        # Enable login autostart for the GTK3 widget
+        app_script = REPO_DIR / "pitchside_app.py"
+        if app_script.exists():
+            autostart_file = Path.home() / ".config" / "autostart" / "pitchside.desktop"
+            autostart_file.parent.mkdir(parents=True, exist_ok=True)
+            autostart_file.write_text(
+                "[Desktop Entry]\n"
+                "Type=Application\n"
+                "Name=Pitchside\n"
+                "Comment=Live football scores desktop widget\n"
+                f"Exec={sys.executable} {app_script}\n"
+                "Terminal=false\n"
+                "X-GNOME-Autostart-enabled=true\n"
+                "X-GNOME-Autostart-Delay=3\n",
+                encoding="utf-8",
+            )
+            msgs.append("Enabled login autostart (~/.config/autostart/pitchside.desktop).")
 
         self.status_lbl.set_label("\n".join(msgs))
 
