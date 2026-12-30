@@ -102,7 +102,7 @@ Change leagues, favorite teams, or time format anytime by right-clicking **Pitch
 
 ## Uninstall
 
-Right-click **Pitchside** in your app menu and select **Uninstall Pitchside**, or run:
+Run `python3 setup_wizard.py` and use the **Uninstall** option (or right-click **Pitchside** in your app menu and select **Uninstall Pitchside**). To remove everything manually, run:
 
 ```bash
 pkill -f pitchside_app.py 2>/dev/null || true
