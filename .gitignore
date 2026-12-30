@@ -8,3 +8,11 @@ build-dir/
 .flatpak-builder/
 build-dir/
 .flatpak-builder/
+
+# Build artifacts
+repo/
+build-dir/
+.flatpak-builder/
+*.flatpak
+__pycache__/
+*.pyc
