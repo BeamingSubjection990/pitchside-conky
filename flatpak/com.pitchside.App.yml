@@ -1,0 +1,22 @@
+id: com.pitchside.App
+runtime: org.gnome.Platform
+runtime-version: '47'
+sdk: org.gnome.Sdk
+command: pitchside-app
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+modules:
+  - name: pitchside
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 pitchside_app.py /app/bin/pitchside-app
+      - install -Dm755 football.py /app/bin/football.py
+      - install -Dm644 config.json /app/bin/config.json
+      - install -Dm644 flatpak/com.pitchside.App.desktop /app/share/applications/com.pitchside.App.desktop
+    sources:
+      - type: dir
+        path: ..

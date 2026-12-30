@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Pitchside
+Comment=Live football scores and fixtures widget
+Exec=pitchside-app
+Icon=applications-games
+Terminal=false
+Type=Application
+Categories=Utility;Sports;

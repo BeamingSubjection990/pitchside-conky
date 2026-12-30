@@ -5,7 +5,7 @@ import time
 from datetime import datetime, timedelta
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import requests
+from urllib.request import Request, urlopen
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = SCRIPT_DIR / "config.json"
@@ -34,9 +34,9 @@ def fetch_json(url, cache_file, ttl):
         with open(cache_file, "r", encoding="utf-8") as f:
             return json.load(f)
     try:
-        resp = requests.get(url, timeout=8)
-        resp.raise_for_status()
-        data = resp.json()
+        req = Request(url, headers={"User-Agent": "Pitchside/1.0"})
+        with urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
         with open(cache_file, "w", encoding="utf-8") as f:
             json.dump(data, f)
         return data
