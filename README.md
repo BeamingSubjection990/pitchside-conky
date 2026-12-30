@@ -29,9 +29,8 @@
 ## Preview
 
 <!-- Drop your screenshot in assets/preview.png and uncomment the line below -->
-<!-- <p align="center"><img src="assets/preview.png" alt="Pitchside Desktop Widget Preview" width="380" /></p> -->
+<p align="center"><img src="assets/preview.png" alt="Pitchside Desktop Widget Preview" width="380" /></p>
 
-> *Save a screenshot of Pitchside to `assets/preview.png` and uncomment the line above to showcase it here.*
 
 ---
 
