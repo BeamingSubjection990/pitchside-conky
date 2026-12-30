@@ -1,0 +1,35 @@
+{
+  "leagues": [
+    {
+      "name": "PREMIER LEAGUE",
+      "code": "eng.1",
+      "enabled": true
+    },
+    {
+      "name": "CHAMPIONS LEAGUE",
+      "code": "uefa.champions",
+      "enabled": true
+    },
+    {
+      "name": "LA LIGA",
+      "code": "esp.1",
+      "enabled": false
+    }
+  ],
+  "max_matches_per_league": 5,
+  "favorite_teams": [
+    "LIV"
+  ],
+  "use_full_names": false,
+  "time_format_24h": true,
+  "show_finished": true,
+  "cache_ttl_seconds": 90,
+  "colors": {
+    "header": "#00ff87",
+    "live": "#ff5555",
+    "favorite": "#ffd166",
+    "finished": "#8b949e",
+    "upcoming": "#e6edf3",
+    "muted": "#6e7681"
+  }
+}

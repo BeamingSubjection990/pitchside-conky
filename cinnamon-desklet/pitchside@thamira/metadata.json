@@ -1,0 +1,7 @@
+{
+  "uuid": "pitchside@thamira",
+  "name": "Pitchside Football",
+  "description": "Live Premier League & Champions League scores with matchday navigation and expand/collapse.",
+  "version": "1.0.0",
+  "max-instances": "1"
+}
