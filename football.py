@@ -14,7 +14,9 @@ STATE_PATH = CACHE_DIR / "state.json"
 
 
 def load_config():
-    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+    user_cfg = Path.home() / ".config" / "pitchside-conky" / "config.json"
+    path = user_cfg if user_cfg.exists() else CONFIG_PATH
+    with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 

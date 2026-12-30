@@ -6,3 +6,8 @@ Icon=applications-games
 Terminal=false
 Type=Application
 Categories=Utility;Sports;
+Actions=Uninstall;
+
+[Desktop Action Uninstall]
+Name=Uninstall Pitchside
+Exec=sh -c "flatpak uninstall -y --user com.pitchside.App; rm -rf ~/.local/share/cinnamon/desklets/pitchside@thamira ~/.config/pitchside-conky ~/.cache/pitchside-conky ~/.config/autostart/pitchside-conky.desktop"
