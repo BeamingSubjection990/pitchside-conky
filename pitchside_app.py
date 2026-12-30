@@ -25,6 +25,11 @@ window, .pitchside-root {
     font-family: "DejaVu Sans", sans-serif;
     border-radius: 16px;
 }
+.team-logo {
+    background-color: rgba(255, 255, 255, 0.32);
+    border-radius: 999px;
+    padding: 3px;
+}
 .pitchside-section {
     background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -605,6 +610,7 @@ class PitchsideWidget(Gtk.Window):
 
             # Home logo + name
             h_logo = Gtk.Box()
+            h_logo.get_style_context().add_class("team-logo")
             h_logo.set_size_request(18, 18)
             self._attach_logo(h_logo, m.get("home_logo", ""), m["home"], size=18)
             card.pack_start(h_logo, False, False, 0)
@@ -634,6 +640,7 @@ class PitchsideWidget(Gtk.Window):
             card.pack_start(a_lbl, False, False, 0)
 
             a_logo = Gtk.Box()
+            a_logo.get_style_context().add_class("team-logo")
             a_logo.set_size_request(18, 18)
             self._attach_logo(a_logo, m.get("away_logo", ""), m["away"], size=18)
             card.pack_start(a_logo, False, False, 0)
